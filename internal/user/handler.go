@@ -18,6 +18,12 @@ func NewHandler(service *Service) *Handler {
 	}
 }
 
+func (h *Handler) RegisterRoutes(mux *http.ServeMux) {
+	mux.HandleFunc("GET /users", h.list)
+	mux.HandleFunc("POST /users", h.create)
+	mux.HandleFunc("GET /users/{id}", h.get)
+}
+
 func (h *Handler) list(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 

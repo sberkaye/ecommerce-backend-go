@@ -1,6 +1,10 @@
 package user
 
-import "context"
+import (
+	"context"
+	"fmt"
+	"uuid"
+)
 
 type Repository interface {
 	Create(ctx context.Context, u User) error
@@ -26,7 +30,20 @@ func (s *Service) List(ctx context.Context) ([]User, error) {
 	return s.repo.List(ctx)
 }
 
-func (s *Service) Create(ctx context.Context, payload CreateUserRequest) error {
-	// TODO: turn the payload into a User struct and call the repository
-	return nil
+func (s *Service) Create(ctx context.Context, payload CreateUserRequest) (User, error) {
+	if payload.Name == "" {
+		return User{}, ErrNameRequired
+	}
+
+	newID := uuid.New().String()
+	newUser := User{
+		ID:   newID,
+		Name: payload.Name,
+	}
+
+	if err := s.repo.Create(ctx, newUser); err != nil {
+		return User{}, fmt.Errorf("error in create user: %w", err)
+	}
+
+	return newUser, nil
 }

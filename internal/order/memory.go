@@ -17,7 +17,7 @@ func NewMemoryRepository() *OrderRepository {
 	}
 }
 
-func (or *OrderRepository) GetByID(_ context.Context, id string) (Order, error) {
+func (or *OrderRepository) ByID(_ context.Context, id string) (Order, error) {
 	or.mu.Lock()
 	defer or.mu.Unlock()
 

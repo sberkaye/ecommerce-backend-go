@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/sberkaye/ecommerce-backend-go/internal/order"
 	"github.com/sberkaye/ecommerce-backend-go/internal/user"
 )
 
@@ -14,9 +15,14 @@ func main() {
 	userService := user.NewService(userRepo)
 	userHandler := user.NewHandler(userService)
 
+	orderRepo := order.NewMemoryRepository()
+	orderService := order.NewService(orderRepo)
+	orderHandler := order.NewHandler(orderService)
+
 	mux := http.NewServeMux()
 
 	userHandler.RegisterRoutes(mux)
+	orderHandler.RegisterRoutes(mux)
 
 	server := &http.Server{
 		Addr:              ":8080",
